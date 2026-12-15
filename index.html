@@ -15,9 +15,9 @@
     <meta property="og:description" content="Paint UC Merced’s rooftops one pixel at a time." />
     <meta property="og:url" content="https://pixelloss.ucmercedhub.com/" />
     <link rel="preconnect" href="https://mapbuilder.ucmercedhub.com" />
-    <script src="./assets/js/page-init.js"></script>
-    <link rel="stylesheet" href="./assets/css/site.css" />
-    <script src="./assets/js/site.js" defer></script>
+    <script src="./assets/js/page-init.js?v=c2f9cfe14d36"></script>
+    <link rel="stylesheet" href="./assets/css/site.css?v=5975601ab0f0" />
+    <script src="./assets/js/site.js?v=84185c75bcc5" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -71,50 +71,51 @@
     </header>
 
     <main>
-      <div class="page-intro">
-        <div class="page-intro__inner">
-          <h1>
-            <img src="./assets/images/pixel-loss.svg" width="384" height="40" alt="Pixel Loss" />
-          </h1>
-          <p>Paint UC Merced’s rooftops one pixel at a time.</p>
-        </div>
-        <img class="winter-scene" src="./assets/images/winter.svg" alt="" width="356" height="104" />
-      </div>
-
-      <section class="map-section" id="game-map" aria-labelledby="game-title">
-        <div class="map-shell" data-map-shell>
-          <div class="map-shell__bar">
-            <h2 class="map-shell__heading" id="game-title">
-              <svg class="gamepad" viewBox="0 0 24 16" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
-                <path fill-rule="evenodd" d="M4 1h16v2h2v4h1v4h1v4h-6v-2h-2v-2H8v2H6v2H0v-4h1V7h1V3h2zm0 4v3H3v4H2v1h3v-2h2V9h10v2h2v2h3v-1h-1V8h-1V5h-2V3H6v2z"/>
-                <path d="M6 4h2v1.5h1.5V7H8v1.5H6V7H4.5V5.5H6z"/>
-                <path fill="var(--red)" d="M16.5 4h2v2h-2z"/><path fill="var(--accent)" d="M14 6.5h2v2h-2z"/>
-              </svg>
-              Game Map
-            </h2>
-            <div class="map-shell__actions">
-              <a class="button button--secondary" href="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6" target="_blank" rel="noopener noreferrer" aria-label="Open map in a new tab" title="Open map in a new tab" data-map-open>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14L20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
-                <span class="map-action-label">Open Map</span>
-              </a>
-              <button class="button button--primary" type="button" data-fullscreen-toggle aria-label="Enter full screen" title="Enter full screen">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path class="expand" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
-                  <path class="collapse" d="M4 8h4V4m8 0v4h4M8 20v-4H4m12 4v-4h4"/>
-                </svg>
-                <span class="map-action-label" data-fullscreen-label>Full Screen</span>
-              </button>
-            </div>
+      <div class="game-view">
+        <div class="page-intro">
+          <div class="page-intro__inner">
+            <h1>
+              <img src="./assets/images/pixel-loss.svg" width="384" height="40" alt="Pixel Loss" />
+            </h1>
+            <p>Paint UC Merced’s rooftops one pixel at a time.</p>
           </div>
-          <iframe
-            src="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6"
-            title="Pixel Loss at UC Merced"
-            style="display:block;width:100%;height:100dvh;border:0"
-            allow="clipboard-write; web-share; fullscreen"
-            allowfullscreen>
-          </iframe>
+          <img class="winter-scene" src="./assets/images/winter.svg" alt="" width="356" height="104" />
         </div>
-      </section>
+
+        <section class="map-section" id="game-map" aria-labelledby="game-title">
+          <div class="map-shell" data-map-shell>
+            <div class="map-shell__bar">
+              <h2 class="map-shell__heading" id="game-title">
+                <svg class="gamepad" viewBox="0 0 24 16" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+                  <path fill-rule="evenodd" d="M4 1h16v2h2v4h1v4h1v4h-6v-2h-2v-2H8v2H6v2H0v-4h1V7h1V3h2zm0 4v3H3v4H2v1h3v-2h2V9h10v2h2v2h3v-1h-1V8h-1V5h-2V3H6v2z"/>
+                  <path d="M6 4h2v1.5h1.5V7H8v1.5H6V7H4.5V5.5H6z"/>
+                  <path fill="var(--red)" d="M16.5 4h2v2h-2z"/><path fill="var(--accent)" d="M14 6.5h2v2h-2z"/>
+                </svg>
+                Game Map
+              </h2>
+              <div class="map-shell__actions">
+                <a class="button button--secondary" href="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6" target="_blank" rel="noopener noreferrer" aria-label="Open map in a new tab" title="Open map in a new tab" data-map-open>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14L20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>
+                  <span class="map-action-label">Open Map</span>
+                </a>
+                <button class="button button--primary" type="button" data-fullscreen-toggle aria-label="Enter full screen" title="Enter full screen">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="expand" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
+                    <path class="collapse" d="M4 8h4V4m8 0v4h4M8 20v-4H4m12 4v-4h4"/>
+                  </svg>
+                  <span class="map-action-label" data-fullscreen-label>Full Screen</span>
+                </button>
+              </div>
+            </div>
+            <iframe
+              src="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6"
+              title="Pixel Loss at UC Merced"
+              allow="clipboard-write; web-share; fullscreen"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+      </div>
 
       <section class="content-band" id="how-to-play" aria-labelledby="guide-title">
         <div class="content-band__inner">

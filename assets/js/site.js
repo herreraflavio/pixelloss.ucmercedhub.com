@@ -212,31 +212,47 @@ function initFullscreenControls() {
   const shell = document.querySelector("[data-map-shell]");
   const button = shell.querySelector("[data-fullscreen-toggle]");
   const label = button.querySelector("[data-fullscreen-label]");
+  const background = document.querySelectorAll(".site-header, .page-intro, .content-band, .site-footer");
+
+  function setExpanded(expanded) {
+    root.classList.toggle("map-expanded", expanded);
+    background.forEach((element) => { element.inert = expanded; });
+    label.textContent = expanded ? "Exit Full Screen" : "Full Screen";
+    button.title = expanded ? "Exit full screen" : "Enter full screen";
+    button.setAttribute("aria-label", button.title);
+    if (!expanded) button.focus({ preventScroll: true });
+  }
 
   button.addEventListener("click", async () => {
     if (document.fullscreenElement === shell) {
       await document.exitFullscreen();
       return;
     }
+    if (root.classList.contains("map-expanded")) {
+      setExpanded(false);
+      return;
+    }
 
-    // A new tab gives the game the whole viewport on browsers without fullscreen.
+    // Keep the same iframe and map position even if the browser denies fullscreen.
     if (document.fullscreenEnabled && shell.requestFullscreen) {
       try {
         await shell.requestFullscreen();
         return;
       } catch {
-        // The embedding browser can deny a fullscreen request.
+        // Fall through to a viewport-sized map without opening a popup.
       }
     }
-    shell.querySelector("[data-map-open]").click();
+    setExpanded(true);
   });
 
   document.addEventListener("fullscreenchange", () => {
-    const expanded = document.fullscreenElement === shell;
-    label.textContent = expanded ? "Exit Full Screen" : "Full Screen";
-    button.title = expanded ? "Exit full screen" : "Enter full screen";
-    button.setAttribute("aria-label", button.title);
-    if (!document.fullscreenElement) button.focus({ preventScroll: true });
+    setExpanded(document.fullscreenElement === shell);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !document.fullscreenElement && root.classList.contains("map-expanded")) {
+      setExpanded(false);
+    }
   });
 }
 
