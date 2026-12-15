@@ -109,6 +109,35 @@ function initThemeControls() {
   });
 }
 
+function initSiteShare() {
+  const button = document.querySelector("[data-share-site]");
+  const status = document.querySelector("[data-share-status]");
+  const url = document.querySelector('link[rel="canonical"]').href;
+  let clearStatus;
+
+  button.addEventListener("click", async () => {
+    clearTimeout(clearStatus);
+    status.textContent = "";
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = "Link copied";
+      clearStatus = setTimeout(() => { status.textContent = ""; }, 2500);
+    } catch {
+      window.prompt("Copy the Pixel Loss link", url);
+    }
+  });
+}
+
 function initNavigation() {
   const toggle = document.querySelector("[data-nav-toggle]");
   const menu = document.querySelector("[data-nav-menu]");
@@ -212,6 +241,7 @@ function initFullscreenControls() {
 }
 
 initThemeControls();
+initSiteShare();
 initNavigation();
 initCurrentSection();
 initFullscreenControls();
