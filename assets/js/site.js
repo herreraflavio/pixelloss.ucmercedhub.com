@@ -1,0 +1,217 @@
+const THEME_KEY = "pixelloss.theme";
+const themeChoices = ["system", "light", "dark"];
+const root = document.documentElement;
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function writeStoredTheme(mode) {
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch (error) {}
+}
+
+function resolvedTheme(mode) {
+  return mode === "system" ? (systemTheme.matches ? "dark" : "light") : mode;
+}
+
+function applyTheme(mode, options = {}) {
+  const safeMode = themeChoices.includes(mode) ? mode : "system";
+  root.dataset.themeMode = safeMode;
+  root.dataset.theme = resolvedTheme(safeMode);
+
+  const meta = document.getElementById("theme-color-meta");
+  if (meta) meta.content = getComputedStyle(root).getPropertyValue("--page").trim();
+
+  document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+    button.setAttribute("aria-checked", button.dataset.themeChoice === safeMode ? "true" : "false");
+  });
+
+  const toggle = document.querySelector("[data-theme-toggle]");
+  const selected = document.querySelector(`[data-theme-choice="${safeMode}"]`);
+  if (toggle && selected) {
+    const label = `Color theme: ${safeMode[0].toUpperCase() + safeMode.slice(1)}`;
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    toggle.querySelector("[data-theme-icon]").replaceChildren(selected.querySelector(".icon").cloneNode(true));
+  }
+
+  if (options.persist) writeStoredTheme(safeMode);
+}
+
+function initThemeControls() {
+  applyTheme(root.dataset.themeMode);
+  const picker = document.querySelector("[data-theme-picker]");
+  const toggle = picker?.querySelector("[data-theme-toggle]");
+  const menu = picker?.querySelector("[role=menu]");
+  const choices = [...document.querySelectorAll("[data-theme-choice]")];
+  if (!picker || !toggle || !menu) return;
+
+  function close(restoreFocus = false) {
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
+  function open(index = choices.findIndex((button) => button.getAttribute("aria-checked") === "true")) {
+    const navToggle = document.querySelector("[data-nav-toggle]");
+    if (navToggle?.getAttribute("aria-expanded") === "true") navToggle.click();
+    menu.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    choices[Math.max(0, index)]?.focus({ preventScroll: true });
+  }
+
+  toggle.addEventListener("click", () => {
+    if (menu.hidden) open();
+    else close(true);
+  });
+  toggle.addEventListener("keydown", (event) => {
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    open(event.key === "ArrowUp" ? choices.length - 1 : 0);
+  });
+  menu.addEventListener("keydown", (event) => {
+    const index = choices.indexOf(document.activeElement);
+    const next = {
+      ArrowDown: (index + 1) % choices.length,
+      ArrowUp: (index - 1 + choices.length) % choices.length,
+      Home: 0,
+      End: choices.length - 1
+    }[event.key];
+    if (next !== undefined) {
+      event.preventDefault();
+      choices[next].focus();
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      choices[index]?.click();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close(true);
+    } else if (event.key === "Tab") {
+      // Return to the trigger so the browser continues the normal page tab order.
+      close(true);
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!picker.contains(event.target)) close();
+  });
+  picker.addEventListener("focusout", (event) => {
+    if (!picker.contains(event.relatedTarget)) close();
+  });
+
+  choices.forEach((button) => {
+    button.addEventListener("click", () => {
+      applyTheme(button.dataset.themeChoice, { persist: true });
+      close(true);
+    });
+  });
+
+  systemTheme.addEventListener("change", () => {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  });
+}
+
+function initNavigation() {
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const menu = document.querySelector("[data-nav-menu]");
+  if (!toggle || !menu) return;
+
+  function setOpen(isOpen) {
+    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    menu.classList.toggle("is-open", isOpen);
+  }
+
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.classList.contains("is-open")) return;
+    const target = event.target;
+    if (target instanceof Node && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
+  });
+
+  window.addEventListener("blur", () => setOpen(false));
+  document.addEventListener("focusin", (event) => {
+    if (!menu.contains(event.target) && event.target !== toggle) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
+}
+
+function initCurrentSection() {
+  const links = [...document.querySelectorAll(".site-nav__link")];
+  const sections = links.map((link) => document.querySelector(link.hash));
+  let activeIndex = 0;
+
+  function update() {
+    const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const top = Math.max(100, window.innerHeight * 0.3);
+    let current = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= top) current = i;
+    }
+    if (atBottom) {
+      // On tall screens both the guide and schedule can fit at the end of the page.
+      const target = links.findIndex((link) => link.hash === location.hash);
+      current = target > 0 && sections[target].getBoundingClientRect().top >= 0
+        ? target
+        : sections.length - 1;
+    }
+
+    if (activeIndex === current) return;
+    links[activeIndex].removeAttribute("aria-current");
+    links[current].setAttribute("aria-current", "location");
+    activeIndex = current;
+  }
+
+  update();
+  window.addEventListener("hashchange", update);
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+}
+
+function initFullscreenControls() {
+  const shell = document.querySelector("[data-map-shell]");
+  const button = shell.querySelector("[data-fullscreen-toggle]");
+  const label = button.querySelector("[data-fullscreen-label]");
+
+  button.addEventListener("click", async () => {
+    if (document.fullscreenElement === shell) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    // A new tab gives the game the whole viewport on browsers without fullscreen.
+    if (document.fullscreenEnabled && shell.requestFullscreen) {
+      try {
+        await shell.requestFullscreen();
+        return;
+      } catch {
+        // The embedding browser can deny a fullscreen request.
+      }
+    }
+    shell.querySelector("[data-map-open]").click();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const expanded = document.fullscreenElement === shell;
+    label.textContent = expanded ? "Exit Full Screen" : "Full Screen";
+    button.title = expanded ? "Exit full screen" : "Enter full screen";
+    button.setAttribute("aria-label", button.title);
+    if (!document.fullscreenElement) button.focus({ preventScroll: true });
+  });
+}
+
+initThemeControls();
+initNavigation();
+initCurrentSection();
+initFullscreenControls();

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="104" viewBox="0 0 178 52" shape-rendering="crispEdges">
+  <defs>
+    <path id="flake" fill="#aabebe" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+    <path id="star" fill="#91abab" d="M3 0h1v2h1V1h1v1H5v1h2v1H5v1h1v1H5V5H4v2H3V5H2v1H1V5h1V4H0V3h2V2H1V1h1v1h1z"/>
+    <g id="pine">
+      <path fill="#3e4b44" d="M-2-10h4V0h-4z"/>
+      <path fill="#124836" d="M-1-40h2v4h2v4h2v3h2v3h2v2H6v3h2v3h2v2h2v3H9v2h2v2h2v2h2v3H8v1H-8v-1h-7v-3h2v-2h2v-2h2v-2h-3v-3h2v-2h2v-3h2v-3h-3v-2h2v-3h2v-3h2v-4h2z"/>
+      <path fill="#167451" d="M-2-35h3v5h2v4h2v2H3v-1H0v2h-4v2h-3v-2h2v-2h-2v-2h2v-3h2v-3h1zM-5-20h5v-2h3v2h2v3h2v2H1v-1h-2v2h-5v2h-4v-3h2v-2h2v-2h1zM-7-11h6v-2h3v2h3v1h3v2h2v2H4v-1H0v2h-6v-1h-6v-2h3v-2h2z"/>
+      <path fill="#3c996d" d="M-5-28h4v2h-4zm-3 11h5v2h-5zm-2 8h5v2h-5zm8 0h2v2h-2z"/>
+      <path fill="#bed4d3" d="M-1-40h2v3h2v4h2v3h2v2H3v-1H1v-2h-3v2h-3v2h-3v-2h2v-2h1v-3h2v-3h2zM-6-23h3v2h-2v2h-4v-2h2v-1h1zm8-1h4v2h3v3H5v-1H3v-2H2zm-11 11h4v2h-3v2h-5v-2h2v-1h2zm10 0h4v2H1v1h-4v-2h4zm8-1h2v2h2v2h-3v-2H9z"/>
+      <path fill="#fff" d="M-1-39h2v3h1v3h2v2H0v-1h-2v2h-3v-2h2v-3h2zM-6-23h3v1h-2v2h-3v-1h2zm8-1h4v2h2v2H6v-1H4v-1H2zm-11 11h4v1h-3v2h-4v-1h3zm10 0h3v1H0v1h-2v-1h3z"/>
+    </g>
+  </defs>
+
+  <use href="#flake" x="9" y="31"/>
+  <use href="#star" x="29" y="16"/>
+  <use href="#flake" x="75" y="8"/>
+  <use href="#star" x="119" y="4"/>
+  <use href="#flake" x="162" y="17"/>
+  <path fill="#afc5c7" d="M20 39h2v2h-2zM45 9h2v2h-2zM43 22h2v2h-2zM69 21h2v2h-2zM89 4h2v2h-2zM113 20h2v2h-2zM132 19h2v2h-2zM156 8h2v2h-2zM172 37h2v2h-2z"/>
+
+  <!-- Snow bank and trees -->
+  <path fill="#cfdfdf" d="M3 51h15v-2h7v-2h12v-2h14v1h14v2h9v-2h12v2h31v-2h16v2h14v-2h15v2h8v2h8v2H3z"/>
+  <path fill="#fff" d="M21 51h7v-2h12v-2h13v1h11v2h16v-2h24v2h39v-2h17v2h8v2H21z"/>
+  <use href="#pine" transform="translate(45 49) scale(.62)"/>
+  <use href="#pine" transform="translate(61 50)"/>
+  <use href="#pine" transform="translate(141 48) scale(1.08)"/>
+  <use href="#pine" transform="translate(158 51) scale(.6)"/>
+  <path fill="#a5bdbd" d="M34 49h13v1H34zm16 1h23v1H50zm79-2h20v1h-20zm21 2h14v1h-14zm-67 0h25v2H83z"/>
+
+  <!-- Snowman -->
+  <g transform="translate(96 50)">
+    <path fill="#343839" d="M-9-11h-2v-2h-2v-2h-3v-1h2v-3h1v3h2v2h2v1h2v3h-2zm17 1v-3h3v-2h2v-4h1v3h3v1h-3v2h-2v2h-2v1z"/>
+    <path fill="#273437" d="M-5-18h10v1h3v3h2v3h1v7h-2v3H6v1H-6v-1h-3v-3h-2v-7h1v-3h2v-3h3z"/>
+    <path fill="#fff" d="M-5-16H6v1h1v2h2v3h1v5H8v3H5v1H-5v-1h-3v-3h-2v-5h1v-3h2v-2h2z"/>
+    <path fill="#c7dbdf" d="M5-15h2v2h2v3h1v5H8v3H5v1H-5v-1h-3v-2h3v1h8v-2h3v-3h1v-4H5z"/>
+    <path fill="#273437" d="M-3-11h2v2h-2zm0 5h2v2h-2zM-5-30H5v1h2v2h1v8H6v2H-6v-2h-2v-8h1v-2h2z"/>
+    <path fill="#fff" d="M-5-28H5v2h2v6H5v2H-5v-2h-2v-6h2z"/>
+    <path fill="#cbdee0" d="M4-28h1v2h2v6H5v2H1v-2h3z"/>
+    <path fill="#181b1c" d="M-5-25h2v2h-2zm6 0h2v2H1z"/>
+    <path fill="#ea702e" d="M-8-22h4v-1h2v2h-6z"/>
+    <path fill="#161a1b" d="M-9-30h4v-8H6v8h4v3H-9z"/>
+    <path fill="#454c4f" d="M-4-37h3v5h-3z"/>
+    <path fill="#e3363e" d="M-5-33H6v2H-5z"/>
+    <path fill="#a01d2a" d="M-7-19H7v1h5v2h5v-1h3v4h-8v-1H7v2H2v-3h-9z"/>
+    <path fill="#ed3641" d="M-7-19H7v1h5v1h5v-1h3v3h-8v-1H6v3H3v-3H-7z"/>
+    <path fill="#fff" d="M-2-19h2v3h-2zm11 1h1v2H9z"/>
+  </g>
+</svg>
