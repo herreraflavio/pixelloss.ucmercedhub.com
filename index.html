@@ -25,6 +25,13 @@
     <meta name="twitter:image" content="https://pixelloss.ucmercedhub.com/assets/images/pixel-loss-preview.png" />
     <meta name="twitter:image:alt" content="The Pixel Loss logo beneath a pixel-art snowman and snow-covered pines." />
     <link rel="preconnect" href="https://mapbuilder.ucmercedhub.com" />
+    <!-- Use the same Plausible site as Map Builder. The embedded map skips its own pageview. -->
+    <script async src="https://plausible.io/js/pa-4O1jnkC4vGQpMFu1jeqIx.js"></script>
+    <script>
+      window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
+      plausible.init = plausible.init || function (options) { plausible.o = options || {}; };
+      if (location.hostname === "pixelloss.ucmercedhub.com") plausible.init();
+    </script>
     <script src="./assets/js/page-init.js?v=c2f9cfe14d36"></script>
     <link rel="stylesheet" href="./assets/css/site.css?v=5975601ab0f0" />
     <script src="./assets/js/site.js?v=84185c75bcc5" defer></script>
@@ -118,7 +125,7 @@
               </div>
             </div>
             <iframe
-              src="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6"
+              src="https://mapbuilder.ucmercedhub.com/share/6b1f3b442a369ce142aef0a6?embed=pixelloss"
               title="Pixel Loss at UC Merced"
               allow="clipboard-write; web-share; fullscreen"
               allowfullscreen>
