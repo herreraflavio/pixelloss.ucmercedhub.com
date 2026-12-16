@@ -414,6 +414,8 @@ section[id] {
 
 .button--primary:hover { background: var(--primary-hover); }
 
+.game-window { display: contents; }
+
 .map-shell iframe {
   display: block;
   width: 100%;
@@ -425,8 +427,7 @@ section[id] {
   color-scheme: light;
 }
 
-/* The map stacks its sidebar below the canvas at iframe widths of 768px or less.
-   Keep its full height there. On desktop the intro and map share one viewport. */
+/* On desktop the intro and map share one viewport. */
 @media (min-width: 819px) {
   .game-view {
     display: flex;
@@ -459,7 +460,10 @@ section[id] {
 
 html.map-expanded {
   overflow: hidden;
+  overscroll-behavior: none;
 }
+
+.map-expanded .map-section { min-height: var(--map-placeholder); }
 
 .map-expanded .map-shell {
   position: fixed;
@@ -480,6 +484,62 @@ html.map-expanded {
 .map-expanded .expand, html:not(.map-expanded) .collapse {
   display: none;
 }
+
+/* Let a swipe anywhere on the preview scroll the article. The live iframe
+   stays mounted when opening and leaving the game, including on iOS. */
+.map-compact:not(.map-expanded) .game-window {
+  display: block;
+  position: relative;
+  overflow: clip;
+  height: clamp(250px, 44svh, 420px);
+}
+
+.map-compact:not(.map-expanded) .game-window iframe {
+  pointer-events: none;
+  height: max(170%, calc(100% + 340px));
+  min-height: 0;
+}
+
+.game-preview:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 1.25rem;
+  background: linear-gradient(transparent 50%, rgb(0 24 20 / 48%));
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.game-preview:focus-visible { outline-offset: -4px; }
+.game-preview span {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem 1.35rem;
+  border: 2px solid white;
+  border-radius: 999px;
+  font-weight: 750;
+  color: white;
+  background: #08784d;
+  box-shadow: 0 3px 15px rgb(0 0 0 / 24%);
+}
+
+.map-compact .game-view { display: block; min-height: 0; margin-bottom: 0; }
+.map-compact .map-section { display: block; padding-bottom: 1.5rem; }
+.map-compact.map-expanded .map-shell {
+  top: var(--game-top, 0px);
+  bottom: auto;
+  height: var(--game-height, 100dvh);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.map-compact.map-expanded .map-shell__bar { padding: 4px 10px; }
+.map-compact.map-expanded .button { min-height: 40px; }
+.map-compact.map-expanded [data-fullscreen-toggle] { width: auto; padding: 0 .85rem; }
+.map-compact.map-expanded [data-fullscreen-label] { display: inline; }
 
 .content-band {
   padding: 2.25rem 0;

@@ -212,16 +212,64 @@ function initFullscreenControls() {
   const shell = document.querySelector("[data-map-shell]");
   const button = shell.querySelector("[data-fullscreen-toggle]");
   const label = button.querySelector("[data-fullscreen-label]");
+  const preview = shell.querySelector(".game-preview");
+  const frame = shell.querySelector("iframe");
+  const compact = window.matchMedia("(max-width: 818px), (pointer: coarse), (max-width: 1024px) and (max-height: 540px)");
   const background = document.querySelectorAll(".site-header, .page-intro, .content-band, .site-footer");
+  let returnFocus;
+  let scrollTop = 0;
+
+  function syncPreview() {
+    if (root.classList.contains("map-expanded")) return;
+    root.classList.toggle("map-compact", compact.matches);
+    preview.hidden = !compact.matches;
+    frame.inert = compact.matches;
+  }
+
+  // The keyboard can shrink the visual viewport without resizing an iframe.
+  const viewport = window.visualViewport;
+  function fitGame() {
+    if (!viewport || viewport.scale !== 1) return;
+    shell.style.setProperty("--game-height", viewport.height + "px");
+    shell.style.setProperty("--game-top", viewport.offsetTop + "px");
+  }
 
   function setExpanded(expanded) {
+    if (expanded === root.classList.contains("map-expanded")) return;
+    if (expanded) {
+      scrollTop = window.scrollY;
+      returnFocus = document.activeElement === preview ? preview : button;
+      root.style.setProperty("--map-placeholder", shell.parentElement.offsetHeight + "px");
+      preview.hidden = true;
+      frame.inert = false;
+    }
     root.classList.toggle("map-expanded", expanded);
     background.forEach((element) => { element.inert = expanded; });
-    label.textContent = expanded ? "Exit Full Screen" : "Full Screen";
-    button.title = expanded ? "Exit full screen" : "Enter full screen";
+    const playing = expanded && root.classList.contains("map-compact");
+    label.textContent = playing ? "Done" : expanded ? "Exit Full Screen" : "Full Screen";
+    button.title = playing ? "Done, return to Pixel Loss" : expanded ? "Exit full screen" : "Enter full screen";
     button.setAttribute("aria-label", button.title);
-    if (!expanded) button.focus({ preventScroll: true });
+    if (playing) {
+      fitGame();
+      viewport?.addEventListener("resize", fitGame);
+      viewport?.addEventListener("scroll", fitGame);
+      button.focus({ preventScroll: true });
+    }
+    if (!expanded) {
+      viewport?.removeEventListener("resize", fitGame);
+      viewport?.removeEventListener("scroll", fitGame);
+      shell.style.removeProperty("--game-height");
+      shell.style.removeProperty("--game-top");
+      root.style.removeProperty("--map-placeholder");
+      syncPreview();
+      window.scrollTo({ top: scrollTop, behavior: "instant" });
+      (returnFocus === preview && !preview.hidden ? preview : button).focus({ preventScroll: true });
+    }
   }
+
+  syncPreview();
+  compact.addEventListener("change", syncPreview);
+  preview.addEventListener("click", () => setExpanded(true));
 
   button.addEventListener("click", async () => {
     if (document.fullscreenElement === shell) {
@@ -230,6 +278,10 @@ function initFullscreenControls() {
     }
     if (root.classList.contains("map-expanded")) {
       setExpanded(false);
+      return;
+    }
+    if (compact.matches) {
+      setExpanded(true);
       return;
     }
 
